@@ -1,0 +1,61 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scenes/player/player_inventory.gd" id="2_inventory"]
+
+[sub_resource type="BoxShape3D" id="shape_stand"]
+size = Vector3(0.6, 1.8, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_body"]
+size = Vector3(0.6, 1.8, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_front"]
+size = Vector3(0.62, 0.3, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat_front"]
+albedo_color = Color(1.0, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_back"]
+size = Vector3(0.62, 0.3, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="mat_back"]
+albedo_color = Color(0.2, 0.4, 1.0)
+
+[sub_resource type="BoxShape3D" id="shape_crouch"]
+size = Vector3(0.6, 1.0, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_crouch"]
+size = Vector3(0.6, 1.0, 0.4)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="StandShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("shape_stand")
+
+[node name="CrouchShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("shape_crouch")
+disabled = true
+
+[node name="VisualBody" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("mesh_body")
+surface_material_override/0 = SubResource("mat_body")
+
+[node name="FrontMarker" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, -0.225)
+mesh = SubResource("mesh_front")
+surface_material_override/0 = SubResource("mat_front")
+
+[node name="BackMarker" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, 0.225)
+mesh = SubResource("mesh_back")
+surface_material_override/0 = SubResource("mat_back")
+
+[node name="PlayerInventory" type="Node" parent="."]
+script = ExtResource("2_inventory")
